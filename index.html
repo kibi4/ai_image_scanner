@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RareVA Image Reader</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="shell row">
+      <div><h1>RareVA Image Reader</h1><p>Research prototype · UI demo</p></div>
+      <nav aria-label="Information">
+        <button type="button" data-dialog="methodology">Methodology</button>
+        <button type="button" data-dialog="help">Help</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <input id="image-input" type="file" accept="image/*" hidden>
+    <section id="upload" class="upload" aria-label="Image upload">
+      <button id="drop-zone" type="button">
+        <span class="arrow" aria-hidden="true">↑</span>
+        <strong>Upload image</strong>
+        <span>Drag and drop a photo or click to browse</span>
+      </button>
+    </section>
+    <p id="upload-error" role="alert" hidden></p>
+    <div id="case" class="case" hidden>
+      <aside class="panel">
+        <div class="row"><h2>Case image</h2><button id="new-case" type="button">New case</button></div>
+        <img id="preview" alt="Uploaded case image">
+        <dl>
+          <div><dt>File</dt><dd id="file-name"></dd></div>
+          <div><dt>Resolution</dt><dd id="resolution"></dd></div>
+          <div><dt>Size</dt><dd id="file-size"></dd></div>
+        </dl>
+      </aside>
+      <section id="ready" class="panel centered" aria-label="Run model">
+        <button id="run" class="primary" type="button">Run model <span aria-hidden="true">▷</span></button>
+        <p>Preview a sample analysis report.</p>
+      </section>
+      <section id="processing" class="panel" hidden>
+        <h2 id="processing-heading" tabindex="-1">Processing demo</h2>
+        <label class="row" for="progress">Progress <span id="percent" aria-hidden="true">0%</span></label>
+        <progress id="progress" value="0" max="5"></progress>
+        <ol id="steps">
+          <li>Perception &amp; tools</li>
+          <li>Planner agent</li>
+          <li>Doctor agents</li>
+          <li>Judge agent</li>
+          <li>Report generation</li>
+        </ol>
+        <p id="stage-status" role="status"></p>
+      </section>
+      <section id="report" hidden>
+        <div class="panel row">
+          <div><h2 id="report-heading" tabindex="-1">Sample analysis report</h2><p id="report-date"></p></div>
+          <button id="export" type="button">Export PDF</button>
+        </div>
+        <div class="panel">
+          <h3>Clinical reasoning</h3>
+          <p>This sample illustrates where the report would summarize visible features and explain how they relate to the candidates.</p>
+        </div>
+        <div class="panel">
+          <h3>Leading candidate</h3>
+          <p>Sample candidate A</p>
+          <p class="muted">The rationale and supporting observations would appear here.</p>
+        </div>
+        <div class="panel">
+          <h3>Alternate candidates</h3>
+          <div class="alternates">
+            <div>Sample candidate B</div><div>Sample candidate C</div>
+            <div>Sample candidate D</div><div>Sample candidate E</div>
+          </div>
+        </div>
+        <div class="panel follow-up">
+          <h3>Further questions?</h3>
+          <label for="question">Ask about this case</label>
+          <textarea id="question" rows="2" disabled placeholder="Follow-up questions are unavailable in this demo."></textarea>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="methodology" aria-labelledby="methodology-title">
+    <h2 id="methodology-title">Methodology</h2>
+    <p>RareVA proposes rare disease candidates from a facial image and compares visible features against disease-specific evidence. This prototype demonstrates the interface with sample content.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Help</h2>
+    <p>Drop in a photo or browse for an image. Run model opens the demo report. Choose New case to clear the preview and start again.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>
